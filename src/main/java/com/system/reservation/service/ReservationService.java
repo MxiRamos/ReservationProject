@@ -1,5 +1,6 @@
 package com.system.reservation.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.transaction.annotation.Transactional;
@@ -14,7 +15,7 @@ public interface ReservationService {
     @Transactional(readOnly = true)
     ReservationResponse getReservationById(Long id);
     @Transactional(readOnly = true)
-    List<ReservationResponse> getAvailableReservationsByDate(String date);
+    List<ReservationResponse> getAvailableReservationsByDate(LocalDate date);
     @Transactional
     ReservationResponse createReservation(ReservationRequest reservationRequest);
     @Transactional

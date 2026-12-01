@@ -1,9 +1,15 @@
 package com.system.reservation.model;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,19 +22,25 @@ public class Reservation {
     @GeneratedValue 
     private Long id;
     @Column(nullable = false)
-    private String date;
+    private LocalDate date;
     @Column(nullable = false)
-    private String time;
+    private LocalTime time;
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String status;
+    private Status status = Status.PENDING;
+
+    @ManyToOne
+    private User user;
+
+    @ManyToOne
+    private Services service;
 
     public Reservation() {
     }
 
-    public Reservation(String date, String time, String status) {
+    public Reservation(LocalDate date, LocalTime time) {
         this.date = date;
         this.time = time;
-        this.status = status;
     }
 
     public enum Status {

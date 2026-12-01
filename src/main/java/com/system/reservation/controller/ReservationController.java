@@ -1,5 +1,6 @@
 package com.system.reservation.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.system.reservation.dto.ReservationRequest;
@@ -36,7 +38,7 @@ public class ReservationController {
     }
 
     @GetMapping("/available")
-    public List<ReservationResponse> getAvailableReservationsByDate(@PathVariable String date) {
+    public List<ReservationResponse> getAvailableReservationsByDate(@RequestParam LocalDate date) {
         return reservationService.getAvailableReservationsByDate(date);
     }
 

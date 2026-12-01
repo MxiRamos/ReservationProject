@@ -28,7 +28,6 @@ public class UserServiceImpl implements UserService {
                     user.getId(),
                     user.getName(),
                     user.getEmail(),
-                    user.getPassword(),
                     user.getRole()))
                 .toList();
     }
@@ -40,15 +39,13 @@ public class UserServiceImpl implements UserService {
         User user = new User(
             request.name(),
             request.email(),
-            request.password(),
-            request.role()
+            request.password()
         );
         User savedUser = userRepository.save(user);
         return new UserResponse(
             savedUser.getId(),
             savedUser.getName(),
             savedUser.getEmail(),
-            savedUser.getPassword(),
             savedUser.getRole()
         );
     }
@@ -64,7 +61,6 @@ public class UserServiceImpl implements UserService {
             user.getId(),
             user.getName(),
             user.getEmail(),
-            user.getPassword(),
             user.getRole()
         );
     }

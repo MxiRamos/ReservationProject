@@ -8,7 +8,5 @@ public record UserRequest(
     @NotBlank(message = "Email is required")
     String email,
     @NotBlank(message = "Password is required")
-    String password,
-    @NotBlank(message = "Role is required")
-    String role
+    String password
 ) {}
