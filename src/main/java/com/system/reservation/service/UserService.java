@@ -15,4 +15,6 @@ public interface UserService {
     UserResponse registerUser(UserRequest userRequest);
     @Transactional
     UserResponse loginUser(UserRequest userRequest);
+    @Transactional 
+    void deleteUser(Long id);
 }

@@ -53,15 +53,22 @@ public class UserServiceImpl implements UserService {
     @Override 
     public UserResponse loginUser(UserRequest userRequest) {
         // Implementation for user login
-        User user = userRepository.findByEmail(userRequest.email()).orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + userRequest.email()));
-        if (!user.getPassword().equals(userRequest.password())) {
-            throw new ResourceNotFoundException("Invalid password");
-        }
+        User user = userRepository.findByEmailAndPassword(userRequest.email(), userRequest.password())
+        .orElseThrow(() -> new ResourceNotFoundException(
+            "User not found with email: " + userRequest.email()
+        ));
         return new UserResponse(
             user.getId(),
             user.getName(),
             user.getEmail(),
             user.getRole()
         );
+    }
+
+    @Override
+    public void deleteUser(Long id) {
+        // Implementation for deleting a user
+        User user = userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+        userRepository.delete(user);
     }
 }

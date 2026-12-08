@@ -10,12 +10,14 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
 @Entity
 @Getter 
 @Setter 
+@Builder
 public class Reservation {
 
     @Id 
@@ -39,6 +41,12 @@ public class Reservation {
     }
 
     public Reservation(LocalDate date, LocalTime time) {
+        this.date = date;
+        this.time = time;
+    }
+
+    public Reservation(Long id, LocalDate date, LocalTime time, Status status, User user, Services services){
+        this.id = id;
         this.date = date;
         this.time = time;
     }

@@ -98,7 +98,7 @@ public class ReservationServiceImpl implements ReservationService {
     public void deleteReservation(Long id) {
         // Implementation for deleting a reservation
         Reservation reservation = reservationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Reservation not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation not found with id: " + id));
         reservationRepository.delete(reservation);
     }
 }
