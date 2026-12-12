@@ -146,7 +146,7 @@ public class ReservationServiceImplTest {
     }
 
     @Test 
-    void getReservationByDateNotFoundTest(){
+    void getAvailableReservationsByDateEmptyTest(){
         when(reservationRepository.findByDate(LocalDate.of(2023, 1, 1))).thenReturn(List.of());
 
         List<ReservationResponse> reservationResponses = reservationServiceImpl.getAvailableReservationsByDate(LocalDate.of(2023, 1, 1));
@@ -177,6 +177,9 @@ public class ReservationServiceImplTest {
 
         ArgumentCaptor<Reservation> captor = ArgumentCaptor.forClass(Reservation.class);
         verify(reservationRepository).save(captor.capture());
+
+        assertThat(captor.getValue().getDate()).isEqualTo(LocalDate.of(2026, 12, 3));
+        assertThat(captor.getValue().getTime()).isEqualTo(LocalTime.of(11, 20, 0));
     }
 
     @Test 
@@ -202,6 +205,9 @@ public class ReservationServiceImplTest {
         assertThat(response.id()).isEqualTo(1L);
         assertThat(response.date()).isEqualTo(LocalDate.of(2026, 12, 3));
         assertThat(response.time()).isEqualTo(LocalTime.of(11, 20, 0));
+
+        verify(reservationRepository).findById(1L);
+        verify(reservationRepository).save(reservation);
     }
 
     @Test 

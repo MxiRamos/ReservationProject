@@ -27,6 +27,7 @@ public class Reservation {
     private LocalDate date;
     @Column(nullable = false)
     private LocalTime time;
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Status status = Status.PENDING;
@@ -49,6 +50,9 @@ public class Reservation {
         this.id = id;
         this.date = date;
         this.time = time;
+        this.status = status;
+        this.user = user;
+        this.service = services;
     }
 
     public enum Status {

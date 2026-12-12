@@ -56,4 +56,27 @@ public class ServiceServiceImpl implements ServiceService {
             savedService.getDescription()
         );
     }
+
+    @Override 
+    public ServiceResponse updateService(Long id, ServiceRequest serviceRequest) {
+        // Implementation for updating an existing service
+        Services service = serviceRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Service not found with id: " + id));
+        service.setName(serviceRequest.name());
+        service.setDescription(serviceRequest.description());
+        Services updatedService = serviceRepository.save(service);
+        return new ServiceResponse(
+            updatedService.getId(),
+            updatedService.getName(),
+            updatedService.getDescription()
+        );
+    }
+
+    @Override 
+    public void deleteService(Long id) {
+        // Implementation for deleting a service
+        Services service = serviceRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Service not found with id: " + id));
+        serviceRepository.delete(service);
+    }
 }

@@ -39,7 +39,8 @@ public class UserServiceImpl implements UserService {
         User user = new User(
             request.name(),
             request.email(),
-            request.password()
+            request.password(),
+            User.Role.USER
         );
         User savedUser = userRepository.save(user);
         return new UserResponse(
@@ -50,6 +51,7 @@ public class UserServiceImpl implements UserService {
         );
     }
 
+    //Implement password encryption and change the unit test to check for encrypted password
     @Override 
     public UserResponse loginUser(UserRequest userRequest) {
         // Implementation for user login
@@ -62,6 +64,23 @@ public class UserServiceImpl implements UserService {
             user.getName(),
             user.getEmail(),
             user.getRole()
+        );
+    }
+
+    @Override
+    public UserResponse updateUser(Long id, UserRequest userRequest) {
+        // Implementation for updating an existing user
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+        user.setName(userRequest.name());
+        user.setEmail(userRequest.email());
+        user.setPassword(userRequest.password());
+        User updatedUser = userRepository.save(user);
+        return new UserResponse(
+            updatedUser.getId(),
+            updatedUser.getName(),
+            updatedUser.getEmail(),
+            updatedUser.getRole()
         );
     }
 

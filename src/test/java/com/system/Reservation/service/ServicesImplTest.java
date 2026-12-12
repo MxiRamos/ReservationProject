@@ -127,4 +127,70 @@ public class ServicesImplTest {
         assertThat(serviceResponse.name()).isEqualTo("ServiceName");
         assertThat(serviceResponse.description()).isEqualTo("ServiceDescription");
     }
+
+    @Test
+    void updateService(){
+        ServiceRequest serviceRequest = new ServiceRequest(
+            "UpdatedServiceName",
+            "UpdatedServiceDescription"
+        );
+
+        Services existingService = new Services(
+            1L,
+            "OldServiceName",
+            "OldServiceDescription"
+        );
+
+        when(serviceRepository.findById(1L)).thenReturn(Optional.of(existingService));
+        when(serviceRepository.save(any(Services.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        ServiceResponse serviceResponse = serviceImpl.updateService(1L, serviceRequest);
+
+        assertThat(serviceResponse.id()).isEqualTo(1L);
+        assertThat(serviceResponse.name()).isEqualTo("UpdatedServiceName");
+        assertThat(serviceResponse.description()).isEqualTo("UpdatedServiceDescription");
+
+        verify(serviceRepository).findById(1L);
+        verify(serviceRepository).save(existingService);
+    }
+
+    @Test
+    void updateServiceNotFoundTest(){
+        ServiceRequest serviceRequest = new ServiceRequest(
+            "UpdatedServiceName",
+            "UpdatedServiceDescription"
+        );
+
+        when(serviceRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> serviceImpl.updateService(99L, serviceRequest))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("Service not found with id: 99");
+    }
+
+    @Test
+    void deleteService(){
+        Services existingService = new Services(
+            1L,
+            "ServiceName",
+            "ServiceDescription"
+        );
+
+        when(serviceRepository.findById(1L)).thenReturn(Optional.of(existingService));
+
+        serviceImpl.deleteService(1L);
+
+        verify(serviceRepository).findById(1L);
+        verify(serviceRepository).delete(existingService);
+    }
+
+    @Test
+    void deleteServiceNotFoundTest(){
+        when(serviceRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> serviceImpl.deleteService(99L))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("Service not found with id: 99");
+    }
+    
 }

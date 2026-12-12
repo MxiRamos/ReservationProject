@@ -15,4 +15,8 @@ public interface ServiceService {
     ServiceResponse getServiceById(Long id);
     @Transactional 
     ServiceResponse createService(ServiceRequest serviceRequest);
+    @Transactional
+    ServiceResponse updateService(Long id, ServiceRequest serviceRequest);
+    @Transactional
+    void deleteService(Long id);
 }
